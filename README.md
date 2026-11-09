@@ -79,19 +79,26 @@ This connector is dedicated for devices, where a "master" board sits somewhere e
 * VDC_IN (same as from barrel jack input)
 
 
-## More to come...
+### USB-C passthrough
 
-this board has many more fun quirks - I'll describe more details at a later date.
+The data lanes (D+/D-) are being forwarded from USB-C input to picoblade. It works reliably with esp32 and rp2350 (both full-speed only, 12MB/s).
 
-* optional mini front panel with OLED
-* Passive-PoE input
-* standalone 4-channel WLED controller
-* USB data lanes passthrough for 2 connectors and built-in ESP32
+USB-C simplifies things, as power negotiation is completely indepent from data lanes, so there's no issue with PD negotiation happening on the power board, with data going to another one.
+
+### OLED connector on the bottom
+
+You can solder a simple 0.42inch OLED to the bottom of the board.
+
+## Usage guide
+
+### Li-ion safety
+
+Please remember not to burn your home. **AWLAYS** use batteries with protection circuit board. These include cell balancers, over/undervoltage protections. 
+
+![Example protection board](pics/liion_protection.png)
 
 #### Todo - document:
 
-* Li-ion safety guide
-* USB passthrough
 * GLOB_OFF usage
 * Pinout description for every connector
 * 1S-4S config and limitations
