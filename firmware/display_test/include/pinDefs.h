@@ -2,9 +2,14 @@
 #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
 
 
+#define PANEL_RES_X 64      // Number of pixels wide of each INDIVIDUAL panel module. 
+#define PANEL_RES_Y 64     // Number of pixels tall of each INDIVIDUAL panel module.
+#define PANEL_CHAIN 1      // Total number of panels chained one to another
+
+#ifdef HUB75_ESPMINI
+
 #define PIN_SDA 9
 #define PIN_SCL 10
-
 #define FUSB302_INT_PIN   5
 
 const int sd_clk = 21;
@@ -15,9 +20,6 @@ const int sd_d2  = 11;
 const int sd_d3  = 12;
 
 
-#define PANEL_RES_X 64      // Number of pixels wide of each INDIVIDUAL panel module. 
-#define PANEL_RES_Y 64     // Number of pixels tall of each INDIVIDUAL panel module.
-#define PANEL_CHAIN 1      // Total number of panels chained one to another
 
 
 HUB75_I2S_CFG getMxConfig(){
@@ -78,3 +80,10 @@ HUB75_I2S_CFG getMxConfig(){
   mxconfig.double_buff = true;
   return mxconfig;
 }
+
+#elif defined(HUB75_RPIMINI)
+#define PIN_SDA 24
+#define PIN_SCL 25
+#define FUSB302_INT_PIN   23
+
+#endif

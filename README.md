@@ -10,7 +10,6 @@ For devices requiring less power, the cost overhead becomes a bit too much - alt
 
 ![image](pics/i2current.png)
 
-
 ## Sub-components
 
 ### BQ25792 Li-Ion charger
@@ -97,11 +96,35 @@ Please remember not to burn your home. **AWLAYS** use batteries with protection 
 
 ![Example protection board](pics/liion_protection.png)
 
-#### Todo - document:
+### Battery detection
 
-* GLOB_OFF usage
-* Pinout description for every connector
-* 1S-4S config and limitations
+The board will refuse to charge batteries, when NTC pin doesn't see ~10k resistance. It will still
+drain the batteries in this configuration though.
+
+The board will do even weirder things, when 10k NTC is detected, but no battery is connected. It should never happen.
+
+The board will work more or less fine without both battery and NTC.
+
+### 1S-4S solderbridges
+
+You have to solder a proper solderbridge, depending on your target config.
+
+1S will not work out of the box, as both DCDC are configured for 5V stepdown. 
+You'll have to replace the resistor dividers for both.
+
+4S is also kind of out of spec, as the LDO for py32 is max 16V. It should work fine though.
+
+### GLOB_OFF switch
+
+The idea is that in the `off` mode, every current consuming peripheral is shut down. The exception
+is the onboard PY32, which should be put to deep sleep by the firmware, when low state is detected.
+
+PY32 can also override the GLOB_OFF net for specific peripherals.
+
+## Usage examples:
+
+[Cyberlamp](https://github.com/cr1tbit/cyberlamp)
+
 
 ## Sponsors
 
