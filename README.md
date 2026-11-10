@@ -123,8 +123,9 @@ PY32 can also override the GLOB_OFF net for specific peripherals.
 
 ## Usage examples:
 
-[Cyberlamp](https://github.com/cr1tbit/cyberlamp)
-
+* [Cyberlamp](https://github.com/cr1tbit/cyberlamp)
+* [RPI zero hat](https://github.com/cr1tbit/i2current_rpizero_hat)
+* shields subdirectory
 
 ## Sponsors
 
