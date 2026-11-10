@@ -68,6 +68,8 @@ Shield can be designed, utilizing this connector.
 
 This connector is dedicated for devices, where a "master" board sits somewhere else in the system. 
 
+Also, there's a digital switch on I2C lanes, as the boards were draining the power via the pullups, and not turning off properly.
+
 ### Battery connector
 
 * Battery input
@@ -76,7 +78,6 @@ This connector is dedicated for devices, where a "master" board sits somewhere e
 * Battery output (coming from BQ charger, provides stable voltage when baterry is depleated or missing)
 * GLOB_OFF (pin for external power-off switch)
 * VDC_IN (same as from barrel jack input)
-
 
 ### USB-C passthrough
 
@@ -132,3 +133,7 @@ PY32 can also override the GLOB_OFF net for specific peripherals.
 Developent of this board is supported by [Clue.lamp](https://www.instagram.com/clue.lamp/).
 
 Check them out, the device looks really nice, and utilizes state-of-the-art electronic design for both wired and wireless usage :)
+
+## Next revision ideas:
+
+* Remove "clue.lamp" cutout and OLED screen connector, it's not very useful
